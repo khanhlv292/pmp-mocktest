@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>PMP Mock Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="PMP Practice - trang chủ">
+        <span class="brand-mark">P</span>
+        <span>PMP <span class="brand-light">PRACTICE</span></span>
+      </a>
+      <span class="topbar-note">Mock exam · Learn by doing</span>
+    </header>
+
+    <main class="page">
+      <div id="app-message" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section id="setup-screen" class="setup-screen">
+        <div class="hero-copy">
+          <p class="eyebrow">PROJECT MANAGEMENT PROFESSIONAL</p>
+          <h1>Practice with purpose.<br><span>Walk in prepared.</span></h1>
+          <p class="hero-description">
+            Luyện tập với bộ câu hỏi PMP, theo dõi thời gian và xem lại phần giải thích sau khi nộp bài.
+          </p>
+        </div>
+
+        <div class="setup-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">BẮT ĐẦU LUYỆN TẬP</p>
+              <h2>Thiết lập bài thi</h2>
+            </div>
+            <span class="setup-icon" aria-hidden="true">✦</span>
+          </div>
+
+          <p id="bank-summary" class="bank-summary">Đang tải ngân hàng câu hỏi…</p>
+          <form id="setup-form">
+            <label class="field-label" for="question-count">Số câu hỏi</label>
+            <select id="question-count" name="question-count">
+              <option value="20">20 câu · Quick practice</option>
+              <option value="60">60 câu</option>
+              <option value="120">120 câu</option>
+              <option value="180">180 câu · Full mock exam</option>
+              <option value="all">Tất cả câu hỏi hợp lệ</option>
+            </select>
+
+            <label class="field-label" for="exam-duration">Thời gian</label>
+            <select id="exam-duration" name="exam-duration">
+              <option value="30">30 phút</option>
+              <option value="60">60 phút</option>
+              <option value="120">120 phút</option>
+              <option value="230" selected>230 phút · Full exam pace</option>
+              <option value="unlimited">Không giới hạn</option>
+            </select>
+
+            <button id="start-button" class="button button-primary button-wide" type="submit" disabled>
+              Bắt đầu bài thi <span aria-hidden="true">→</span>
+            </button>
+            <button id="resume-button" class="button button-secondary button-wide" type="button" hidden>
+              Tiếp tục bài đang làm
+            </button>
+          </form>
+
+          <div class="history-transfer" aria-label="Nhập hoặc xuất lịch sử thi">
+            <button id="export-history-button" class="button button-secondary" type="button" disabled>
+              Xuất lịch sử
+            </button>
+            <button id="import-history-button" class="button button-secondary" type="button">
+              Nhập lịch sử
+            </button>
+            <input id="history-file-input" type="file" accept=".json,application/json" hidden>
+          </div>
+
+          <div class="setup-footnote">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Tiến độ và lịch sử được lưu trên trình duyệt này.</span>
+          </div>
+        </div>
+        <section class="history-panel" aria-labelledby="history-title">
+          <div class="history-heading">
+            <div>
+              <p class="eyebrow">CÁC LẦN LUYỆN TẬP</p>
+              <h2 id="history-title">Lịch sử bài thi</h2>
+              <p id="history-summary" class="history-summary">Chưa có bài thi nào được lưu.</p>
+            </div>
+          </div>
+          <div id="history-list" class="history-list"></div>
+          <p class="history-note">Tối đa 20 bài gần nhất. Dùng tệp JSON để chuyển lịch sử sang trình duyệt khác.</p>
+        </section>
+        <p class="disclaimer">
+          Công cụ tự luyện tập, không phải kỳ thi có giám sát. Bài làm được lưu trên thiết bị hiện tại.
+        </p>
+      </section>
+
+      <section id="exam-screen" class="exam-screen" hidden>
+        <div class="exam-header">
+          <div>
+            <p id="exam-mode-label" class="eyebrow">MOCK EXAM</p>
+            <h1 id="exam-title">Đang làm bài</h1>
+          </div>
+          <div class="exam-header-actions">
+            <div class="timer-card" aria-live="polite">
+              <span class="timer-label">THỜI GIAN CÒN LẠI</span>
+              <strong id="timer-display">--:--:--</strong>
+            </div>
+            <button id="submit-button" class="button button-primary" type="button">Nộp bài</button>
+          </div>
+        </div>
+
+        <div id="result-banner" class="result-banner" hidden></div>
+
+        <div class="exam-layout">
+          <article class="question-card">
+            <div class="question-meta">
+              <span id="question-position" class="question-position"></span>
+              <button id="flag-button" class="flag-button" type="button" aria-pressed="false">
+                <span aria-hidden="true">⚑</span> <span id="flag-label">Đánh dấu</span>
+              </button>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Tiến độ bài thi"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="progress-fill"></span>
+            </div>
+            <h2 id="question-text" class="question-text"></h2>
+            <p id="selection-hint" class="selection-hint"></p>
+            <fieldset id="answer-list" class="answer-list">
+              <legend class="visually-hidden">Chọn đáp án</legend>
+            </fieldset>
+            <section id="review-details" class="review-details" hidden>
+              <div id="answer-result" class="answer-result"></div>
+              <div id="explanation-block" class="explanation-block" hidden>
+                <h3>Vấn đề thật sự</h3>
+                <p id="explanation-text"></p>
+              </div>
+              <div id="tip-block" class="tip-block" hidden>
+                <h3>Tips</h3>
+                <p id="tip-text"></p>
+              </div>
+            </section>
+            <div class="question-actions">
+              <button id="previous-button" class="button button-secondary" type="button">← Câu trước</button>
+              <span id="answer-status" class="answer-status"></span>
+              <button id="next-button" class="button button-secondary" type="button">Câu tiếp theo →</button>
+            </div>
+          </article>
+
+          <aside class="question-sidebar">
+            <div class="sidebar-heading">
+              <div>
+                <h2 id="palette-title">Câu hỏi</h2>
+                <p id="palette-summary"></p>
+              </div>
+              <span class="palette-symbol" aria-hidden="true">▦</span>
+            </div>
+            <div id="question-palette" class="question-palette" aria-label="Chọn câu hỏi"></div>
+            <div class="legend">
+              <span><i class="legend-dot current"></i>Hiện tại</span>
+              <span><i class="legend-dot answered"></i>Đã trả lời</span>
+              <span><i class="legend-dot flagged"></i>Đánh dấu</span>
+            </div>
+            <button id="finish-review-button" class="button button-primary button-wide" type="button" hidden>
+              Hoàn tất xem lại
+            </button>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">PMP PRACTICE <span>·</span> STUDY AT YOUR OWN PACE</footer>
+  </body>
+</html>
