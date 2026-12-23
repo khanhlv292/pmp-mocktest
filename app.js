@@ -56,6 +56,8 @@
   let historyData = { schemaVersion: HISTORY_SCHEMA_VERSION, attempts: [], questionSnapshots: {} };
   let bankVersion = "";
   let timerInterval = null;
+  let mockDuration = elements.duration.value;
+  let previousQuestionCount = elements.questionCount.value;
 
   function showMessage(message) {
     elements.message.textContent = message;
@@ -743,12 +745,27 @@
   function updateCountOptions() {
     Array.from(elements.questionCount.options).forEach((option) => {
       if (option.value === "all") {
-        option.textContent = "Tất cả câu hỏi hợp lệ (" + eligibleQuestions.length + ")";
+        option.textContent = "Luyện đề tất cả " + eligibleQuestions.length + " câu";
         return;
       }
       const count = Number(option.value);
       option.disabled = count > eligibleQuestions.length;
     });
+  }
+
+  function updatePracticeSelection() {
+    const studyMode = elements.questionCount.value === "all";
+    if (studyMode && previousQuestionCount !== "all") {
+      mockDuration = elements.duration.value;
+    } else if (!studyMode && previousQuestionCount === "all") {
+      elements.duration.value = mockDuration;
+    }
+    if (studyMode) elements.duration.value = "unlimited";
+    elements.duration.disabled = studyMode;
+    elements.startButton.firstChild.textContent = studyMode
+      ? "Bắt đầu luyện đề "
+      : "Bắt đầu bài thi ";
+    previousQuestionCount = elements.questionCount.value;
   }
 
   async function initialize() {
@@ -774,6 +791,7 @@
         + " câu nhiều đáp án · dữ liệu được kiểm tra từ workbook.";
       elements.startButton.disabled = false;
       updateCountOptions();
+      updatePracticeSelection();
       historyData = readHistory();
       const saved = readSavedAttempt();
       if (saved && saved.submitted) {
@@ -791,10 +809,20 @@
 
   elements.setupForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (elements.questionCount.value === "all") {
+      document.dispatchEvent(new Event("pmp:start-study"));
+      return;
+    }
     const saved = readSavedAttempt();
     if (saved && !saved.submitted
         && !window.confirm("Bắt đầu bài mới sẽ ghi đè tiến độ hiện tại. Tiếp tục?")) return;
     beginAttempt();
+  });
+  elements.questionCount.addEventListener("change", updatePracticeSelection);
+  elements.duration.addEventListener("change", () => {
+    if (elements.questionCount.value !== "all") {
+      mockDuration = elements.duration.value;
+    }
   });
   elements.resumeButton.addEventListener("click", () => {
     const saved = readSavedAttempt();

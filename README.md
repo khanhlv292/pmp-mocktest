@@ -3,8 +3,8 @@
 ## Project goal
 
 Help PMP learners practice with the supplied question bank, complete timed or
-untimed mock exams, and review their answers with the workbook's explanations
-and tips.
+untimed mock exams, or work through all 359 questions at their own pace with
+immediate feedback, explanations, and tips.
 
 ## Objectives and acceptance criteria
 
@@ -25,6 +25,8 @@ and tips.
    question data or local progress cannot be loaded or saved.
 8. Verify the import and core exam flows with focused automated tests and a
    browser acceptance run.
+9. Keep “Luyện đề” independent from mock exams, save separate resumable attempts,
+   and preserve completed runs when a learner starts over.
 
 ## Scope and assumptions
 
@@ -37,10 +39,11 @@ and imported from a JSON file; it is not synchronized automatically.
 
 The workbook contains 359 populated question rows. The importer keeps every
 row in its JSON output and marks invalid rows as ineligible rather than
-discarding or repairing them. At present, 358 rows are eligible; Question #260
-has no answer key and is excluded from selectable tests. The workbook also
-contains non-sequential question numbers, multiple-answer questions, and
-questions with five answer choices; these are supported.
+discarding or silently repairing them. All 359 rows currently have a confirmed
+answer key; the missing key for Question #260 was confirmed as D and recorded
+in the workbook. The workbook also contains non-sequential question numbers,
+multiple-answer questions, and questions with five answer choices; these are
+supported.
 
 ## Delivery plan
 
@@ -50,12 +53,26 @@ questions with five answer choices; these are supported.
 | Build question import and validation | `scripts/import_questions.py`, `data/questions.json`, importer tests | Parse workbook rows, normalize 4/5 choices and multi-answer keys, flag invalid/duplicate rows, and report totals |
 | Build exam setup and question flow | `index.html`, `app.js`, `styles.css` | Configure question count and time; randomize questions; navigate, answer, and flag questions |
 | Build persistence, scoring, and review | `app.js` | Autosave and restore; submit early or at timeout; apply exact-match scoring; show answer, explanation, and tip |
+| Build self-paced study mode | `study.js`, `index.html`, `styles.css` | Work through all 359 questions in order; submit each answer for immediate feedback; resume progress and keep separate repeat attempts |
 | Add local test history and transfer | `index.html`, `app.js`, `styles.css` | Keep 20 completed attempts; reopen exact question snapshots; merge validated JSON imports and export for manual device transfer |
 | Verify acceptance criteria | Python tests and browser run | Automated importer/data checks pass; browser verifies answer, flag, resume, timeout, scoring, review, keyboard, and mobile flows |
 | Independent audit and adjustment | Separate review against this goal and criteria | Record findings, fix material issues, and document accepted residual limitations |
 
 Tasks are sequential because app behavior depends on the normalized question
 format, and the audit depends on a tested implementation.
+
+## Luyện đề
+
+“Luyện đề tất cả 359 câu” is a separate, untimed flow from “Thi thử - Mock Test”.
+Selecting it from the question-count control starts this flow and sets the
+duration control to “Không giới hạn”. It presents all 359 questions in bank order,
+requires an answer submission before showing
+correctness, explanation, and tip, and saves progress after selections,
+submissions, and navigation. In-progress attempts can be resumed; starting
+another attempt keeps prior progress, and completed attempts remain available
+for review. Up to 20 completed study attempts are retained locally alongside
+any in-progress attempts. Study progress uses its own browser storage key and
+does not overwrite mock-test attempts.
 
 ## Test history and transfer
 

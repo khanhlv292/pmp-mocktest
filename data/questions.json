@@ -3,8 +3,8 @@
   "source": "L&D_PMP_Exam Topics_1-360_Trainee.xlsx",
   "summary": {
     "totalRows": 359,
-    "eligibleQuestions": 358,
-    "excludedQuestions": 1,
+    "eligibleQuestions": 359,
+    "excludedQuestions": 0,
     "multipleAnswerQuestions": 9,
     "fiveOptionQuestions": 12,
     "missingQuestionNumbers": [
@@ -7810,13 +7810,13 @@
           "text": "Perform an impact analysis, readjust the schedule as needed, and communicate the changes to the customer."
         }
       ],
-      "correctOptionIds": [],
+      "correctOptionIds": [
+        "D"
+      ],
       "explanation": "Khi một thay đổi về năng lực nhân sự có thể ảnh hưởng đến khả năng hoàn thành sản phẩm, PM cần đánh giá tác động trước khi quyết định hành động và truyền thông với khách hàng.",
       "tip": "Nhìn thấy:\nResource nghỉ 4 tuần\nPMI chưa khẳng định dự án trễ.\nPhải làm gì trước?\n↓\nĐánh giá ảnh hưởng.\nNếu cần thì điều chỉnh kế hoạch.\nSau đó mới thông báo khách hàng.",
-      "eligible": false,
-      "issues": [
-        "Missing answer key."
-      ]
+      "eligible": true,
+      "issues": []
     },
     {
       "id": "Question #261",

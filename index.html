@@ -7,6 +7,7 @@
     <title>PMP Mock Test</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
+    <script src="study.js" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -14,7 +15,7 @@
         <span class="brand-mark">P</span>
         <span>PMP <span class="brand-light">PRACTICE</span></span>
       </a>
-      <span class="topbar-note">Mock exam · Learn by doing</span>
+      <span class="topbar-note">Thi thử · Luyện đề</span>
     </header>
 
     <main class="page">
@@ -46,7 +47,7 @@
               <option value="60">60 câu</option>
               <option value="120">120 câu</option>
               <option value="180">180 câu · Full mock exam</option>
-              <option value="all">Tất cả câu hỏi hợp lệ</option>
+              <option value="all">Luyện đề tất cả 359 câu</option>
             </select>
 
             <label class="field-label" for="exam-duration">Thời gian</label>
@@ -81,6 +82,28 @@
             <span>Tiến độ và lịch sử được lưu trên trình duyệt này.</span>
           </div>
         </div>
+
+        <section id="study-launch-panel" class="study-launch-panel" aria-labelledby="study-launch-title">
+          <div class="study-launch-copy">
+            <p class="eyebrow">TỰ LUYỆN THEO TIẾN ĐỘ</p>
+            <h2 id="study-launch-title">Luyện đề tất cả 359 câu</h2>
+            <p id="study-bank-summary" class="bank-summary">Đang tải ngân hàng câu hỏi…</p>
+            <p id="study-progress-summary" class="history-summary">Chưa có lượt luyện nào.</p>
+            <div class="study-launch-actions">
+              <button id="study-new-button" class="button button-primary" type="button" disabled>
+                Bắt đầu lượt luyện <span aria-hidden="true">→</span>
+              </button>
+              <button id="study-resume-button" class="button button-secondary" type="button" hidden>
+                Tiếp tục lượt gần nhất
+              </button>
+            </div>
+          </div>
+          <div class="study-history">
+            <h3>Các lượt luyện gần đây</h3>
+            <div id="study-history-list" class="history-list"></div>
+          </div>
+        </section>
+
         <section class="history-panel" aria-labelledby="history-title">
           <div class="history-heading">
             <div>
@@ -142,6 +165,7 @@
                 <p id="tip-text"></p>
               </div>
             </section>
+
             <div class="question-actions">
               <button id="previous-button" class="button button-secondary" type="button">← Câu trước</button>
               <span id="answer-status" class="answer-status"></span>
@@ -168,6 +192,63 @@
             </button>
           </aside>
         </div>
+      </section>
+
+      <section id="study-screen" class="study-screen" hidden>
+        <div class="study-screen-header">
+          <div>
+            <p class="eyebrow">TỰ LUYỆN · KHÔNG GIỚI HẠN THỜI GIAN</p>
+            <h1>Luyện đề tất cả 359 câu</h1>
+            <p id="study-attempt-label" class="history-summary"></p>
+          </div>
+          <button id="study-home-button" class="button button-secondary" type="button">← Về trang chủ</button>
+        </div>
+
+        <section id="study-completion" class="study-completion" hidden>
+          <p class="eyebrow">HOÀN THÀNH LƯỢT LUYỆN</p>
+          <h2 id="study-completion-score"></h2>
+          <p id="study-completion-summary"></p>
+          <div class="study-completion-actions">
+            <button id="study-review-button" class="button button-secondary" type="button">Xem lại 359 câu</button>
+            <button id="study-new-from-completion-button" class="button button-primary" type="button">Luyện lại từ đầu</button>
+            <button id="study-home-from-completion-button" class="button button-secondary" type="button">Về trang chủ</button>
+          </div>
+        </section>
+
+        <article id="study-question-panel" class="question-card study-question-card">
+          <div class="question-meta">
+            <span id="study-position" class="question-position"></span>
+            <span id="study-answer-status" class="question-position"></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Tiến độ Luyện đề"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="study-progress-fill"></span>
+          </div>
+          <h2 id="study-question-text" class="question-text"></h2>
+          <p id="study-selection-hint" class="selection-hint"></p>
+          <fieldset id="study-answer-list" class="answer-list">
+            <legend class="visually-hidden">Chọn đáp án</legend>
+          </fieldset>
+          <section id="study-review-details" class="review-details" hidden>
+            <div id="study-answer-result" class="answer-result"></div>
+            <div id="study-explanation-block" class="explanation-block" hidden>
+              <h3>Giải thích</h3>
+              <p id="study-explanation-text"></p>
+            </div>
+            <div id="study-tip-block" class="tip-block" hidden>
+              <h3>Tips</h3>
+              <p id="study-tip-text"></p>
+            </div>
+          </section>
+          <div class="question-actions">
+            <button id="study-previous-button" class="button button-secondary" type="button">← Câu trước</button>
+            <span id="study-action-status" class="answer-status"></span>
+            <button id="study-submit-button" class="button button-primary" type="button" disabled>Gửi đáp án</button>
+            <button id="study-next-button" class="button button-secondary" type="button" hidden>Câu tiếp theo →</button>
+            <button id="study-summary-button" class="button button-primary" type="button" hidden>Xem tổng kết</button>
+            <button id="study-finish-review-button" class="button button-secondary" type="button" hidden>Về tổng kết</button>
+          </div>
+        </article>
       </section>
     </main>
     <footer class="footer">PMP PRACTICE <span>·</span> STUDY AT YOUR OWN PACE</footer>

@@ -73,19 +73,20 @@ class QuestionImportTests(unittest.TestCase):
     def test_workbook_rows_are_preserved_and_quality_is_reported(self):
         payload = build_payload(WORKBOOK)
         self.assertEqual(payload["summary"]["totalRows"], 359)
-        self.assertEqual(payload["summary"]["eligibleQuestions"], 358)
-        self.assertEqual(payload["summary"]["excludedQuestions"], 1)
+        self.assertEqual(payload["summary"]["eligibleQuestions"], 359)
+        self.assertEqual(payload["summary"]["excludedQuestions"], 0)
         self.assertEqual(payload["summary"]["multipleAnswerQuestions"], 9)
         self.assertEqual(payload["summary"]["fiveOptionQuestions"], 12)
         self.assertEqual(
             payload["summary"]["missingQuestionNumbers"],
             [172, 352, 356],
         )
-        excluded = [
+        question_260 = next(
             question for question in payload["questions"]
-            if not question["eligible"]
-        ]
-        self.assertEqual([question["id"] for question in excluded], ["Question #260"])
+            if question["id"] == "Question #260"
+        )
+        self.assertTrue(question_260["eligible"])
+        self.assertEqual(question_260["correctOptionIds"], ["D"])
 
     def test_invalid_workbook_returns_an_explicit_error(self):
         with tempfile.TemporaryDirectory() as directory:
